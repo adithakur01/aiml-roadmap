@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Placement Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --surface3: #22222f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8e8f0;
+  --muted: #6b6b80;
+  --accent: #7c6aff;
+  --accent2: #ff6a6a;
+  --accent3: #6affd4;
+  --accent4: #ffd96a;
+  --m1: #7c6aff;
+  --m2: #ff6a6a;
+  --m3: #6affd4;
+  --glow1: rgba(124,106,255,0.15);
+  --glow2: rgba(255,106,106,0.15);
+  --glow3: rgba(106,255,212,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0; padding: 0 2rem;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-right: auto;
+}
+.nav-tabs { display: flex; gap: 2px; }
+.nav-tab {
+  padding: 6px 16px; border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+  color: var(--muted); border: none; background: transparent;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-tab:hover { color: var(--text); background: var(--surface2); }
+.nav-tab.active { color: var(--accent); background: var(--glow1); }
+.nav-stats {
+  display: flex; gap: 16px; margin-left: 2rem;
+  font-family: 'Space Mono', monospace; font-size: 12px;
+}
+.nav-stat { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.nav-stat span { color: var(--text); font-weight: 700; }
+
+/* ── PAGES ── */
+.page { display: none; padding-top: 56px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 2rem 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top:-200px; left:50%; transform:translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(124,106,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 99px;
+  border: 1px solid rgba(124,106,255,0.3);
+  background: var(--glow1);
+  font-size: 12px; color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 24px;
+}
+.hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800; line-height: 1.1;
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { color: var(--muted); max-width: 520px; margin: 0 auto 40px; font-size: 16px; }
+.stat-row {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.stat-pill {
+  padding: 8px 20px; border-radius: 99px;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  font-size: 13px;
+}
+.stat-pill strong { color: var(--accent3); }
+
+/* ── SECTION ── */
+.section { padding: 60px 2rem; max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  margin-bottom: 40px;
+}
+
+/* ── FLOWCHART ── */
+.flowchart { position: relative; padding: 20px 0; }
+.flow-month {
+  display: flex; gap: 0; margin-bottom: 0;
+  position: relative;
+}
+.flow-month-connector {
+  display: flex; justify-content: center;
+  margin: 0; position: relative;
+}
+.flow-connector-line {
+  width: 2px; height: 40px;
+  background: linear-gradient(180deg, var(--border2), var(--border));
+  position: relative;
+}
+.flow-connector-line::after {
+  content: '▼';
+  position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; color: var(--muted);
+}
+.flow-month-card {
+  flex: 1; border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden; position: relative;
+  transition: border-color 0.3s;
+}
+.flow-month-card:hover { border-color: var(--border2); }
+.flow-month-card.m1 { border-color: rgba(124,106,255,0.3); }
+.flow-month-card.m2 { border-color: rgba(255,106,106,0.3); }
+.flow-month-card.m3 { border-color: rgba(106,255,212,0.3); }
+.flow-month-header {
+  padding: 20px 24px 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.flow-month-num {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800;
+  flex-shrink: 0;
+}
+.m1 .flow-month-num { background: var(--glow1); color: var(--m1); }
+.m2 .flow-month-num { background: var(--glow2); color: var(--m2); }
+.m3 .flow-month-num { background: var(--glow3); color: var(--m3); }
+.flow-month-meta h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; }
+.flow-month-meta p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.flow-weeks { padding: 0 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+.flow-week {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+}
+.flow-week:hover { border-color: var(--border2); background: var(--surface3); }
+.flow-week-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; color: var(--muted);
+  padding-top: 2px; white-space: nowrap; min-width: 44px;
+}
+.flow-week-content h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.flow-week-content p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.flow-week-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.flow-tag {
+  font-size: 10px; padding: 2px 7px; border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+}
+.tag-dsa { background: rgba(124,106,255,0.15); color: var(--m1); }
+.tag-ml { background: rgba(255,106,106,0.15); color: var(--m2); }
+.tag-dl { background: rgba(255,217,106,0.15); color: var(--accent4); }
+.tag-genai { background: rgba(106,255,212,0.15); color: var(--m3); }
+.tag-mlops { background: rgba(255,150,50,0.15); color: #ff9632; }
+.tag-proj { background: rgba(200,100,255,0.15); color: #c864ff; }
+
+/* ── PATH ARROWS BETWEEN MONTHS ── */
+.path-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+  margin-bottom: 12px;
+}
+.path-arrow {
+  display: flex; justify-content: center; align-items: center;
+  height: 50px; position: relative;
+}
+.path-arrow::before {
+  content: '';
+  position: absolute;
+  width: 2px; height: 100%;
+  background: linear-gradient(180deg, var(--border2) 0%, transparent 100%);
+}
+.path-arrow::after {
+  content: '↓ follow this path';
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; color: var(--muted);
+  background: var(--bg);
+  padding: 0 8px;
+  position: relative; z-index: 1;
+}
+
+/* ── SYLLABUS ── */
+.syllabus-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+.syl-tab {
+  padding: 8px 18px; border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  font-size: 13px; cursor: pointer;
+  transition: all 0.2s; color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+}
+.syl-tab:hover { border-color: var(--border2); color: var(--text); }
+.syl-tab.active { border-color: var(--accent); background: var(--glow1); color: var(--accent); }
+.syl-panel { display: none; }
+.syl-panel.active { display: block; }
+.syl-week { margin-bottom: 28px; }
+.syl-week-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.syl-week-badge {
+  padding: 4px 12px; border-radius: 6px;
+  font-family: 'Space Mono', monospace; font-size: 11px;
+  flex-shrink: 0;
+}
+.syl-week-header h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; }
+.syl-week-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.syl-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.syl-topic {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px;
+  position: relative;
+}
+.syl-topic-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.syl-topic h4 { font-size: 14px; font-weight: 600; }
+.priority-badge {
+  font-size: 10px; padding: 2px 8px; border-radius: 4px;
+  font-family: 'Space Mono', monospace; font-weight: 700;
+}
+.p-high { background: rgba(255,106,106,0.2); color: var(--m2); }
+.p-med { background: rgba(255,217,106,0.2); color: var(--accent4); }
+.p-low { background: rgba(106,106,106,0.2); color: var(--muted); }
+.syl-items { list-style: none; }
+.syl-items li {
+  font-size: 13px; color: var(--muted);
+  padding: 4px 0; display: flex; gap: 8px; align-items: flex-start;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.syl-items li:last-child { border-bottom: none; }
+.syl-items li::before {
+  content: '→'; color: var(--accent); font-size: 12px; padding-top: 1px; flex-shrink: 0;
+}
+.syl-resources {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.res-tag {
+  font-size: 11px; padding: 3px 9px; border-radius: 4px;
+  background: var(--surface3); color: var(--muted);
+  border: 1px solid var(--border);
+}
+.daily-schedule {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; margin-bottom: 24px;
+}
+.daily-schedule h3 { font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 14px; color: var(--accent3); }
+.schedule-row {
+  display: flex; gap: 12px; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-time { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent); min-width: 100px; }
+.schedule-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface3); overflow: hidden; }
+.schedule-fill { height: 100%; border-radius: 3px; }
+
+/* ── PROGRESS TRACKER ── */
+.tracker-header {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 32px;
+}
+.tracker-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  text-align: center;
+}
+.tracker-stat .val {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800;
+  line-height: 1;
+}
+.tracker-stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.overall-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+  margin-bottom: 28px;
+}
+.overall-bar h3 { font-family: 'Syne', sans-serif; font-size: 16px; margin-bottom: 16px; }
+.bar-track {
+  height: 12px; border-radius: 6px;
+  background: var(--surface3); overflow: hidden; margin-bottom: 8px;
+}
+.bar-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.bar-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.weeks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.week-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+  transition: border-color 0.3s;
+}
+.week-card:hover { border-color: var(--border2); }
+.week-card.done { border-color: rgba(106,255,212,0.3); }
+.week-card.active-week { border-color: rgba(124,106,255,0.5); background: rgba(124,106,255,0.04); }
+.wc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.wc-num {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+  background: var(--surface2); color: var(--muted);
+  flex-shrink: 0;
+}
+.week-card.done .wc-num { background: var(--glow3); color: var(--m3); }
+.week-card.active-week .wc-num { background: var(--glow1); color: var(--accent); }
+.wc-title { font-size: 14px; font-weight: 600; flex: 1; }
+.wc-phase { font-size: 10px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.wc-progress { margin-bottom: 14px; }
+.wc-bar-track { height: 4px; border-radius: 2px; background: var(--surface3); margin-bottom: 4px; }
+.wc-bar-fill { height: 4px; border-radius: 2px; transition: width 0.4s; }
+.wc-pct { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.wc-tasks { list-style: none; }
+.wc-task {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px; cursor: pointer; transition: color 0.2s;
+}
+.wc-task:last-child { border-bottom: none; }
+.wc-task input[type=checkbox] { display: none; }
+.wc-check {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid var(--border2);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-size: 11px;
+}
+.wc-task.checked .wc-check {
+  background: var(--m3); border-color: var(--m3); color: #000;
+}
+.wc-task.checked .wc-task-label { text-decoration: line-through; color: var(--muted); }
+.wc-task-label { flex: 1; }
+.wc-task-tag { font-size: 10px; padding: 1px 6px; border-radius: 3px; font-family: 'Space Mono', monospace; }
+.wc-footer { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.wc-stat { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.wc-stat strong { color: var(--text); }
+
+/* ── DAILY TIMER / SCHEDULE ── */
+.daily-panel {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-bottom: 32px;
+}
+.today-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+}
+.today-card h3 { font-family: 'Syne', sans-serif; font-size: 16px; margin-bottom: 16px; }
+.timer-display {
+  font-family: 'Space Mono', monospace;
+  font-size: 48px; font-weight: 700;
+  color: var(--accent); text-align: center;
+  margin: 16px 0;
+  letter-spacing: 4px;
+}
+.timer-slot { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 16px; }
+.timer-btns { display: flex; gap: 8px; justify-content: center; }
+.timer-btns button {
+  padding: 8px 20px; border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--text);
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  cursor: pointer; transition: all 0.2s;
+}
+.timer-btns button:hover { background: var(--surface3); }
+.timer-btns button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.timer-btns button.primary:hover { opacity: 0.9; }
+.slot-list { list-style: none; }
+.slot-item {
+  display: flex; gap: 10px; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px; cursor: pointer;
+}
+.slot-item:last-child { border-bottom: none; }
+.slot-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.slot-time { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); min-width: 90px; }
+.slot-name { flex: 1; }
+.slot-dur { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+.slot-item.active-slot { background: var(--surface2); border-radius: 8px; padding: 8px 10px; margin: 0 -10px; }
+
+/* ── HEATMAP ── */
+.heatmap-grid {
+  display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px;
+  margin-bottom: 8px;
+}
+.heatmap-cell {
+  aspect-ratio: 1; border-radius: 3px;
+  background: var(--surface3);
+  cursor: pointer; transition: transform 0.1s;
+  position: relative;
+}
+.heatmap-cell:hover { transform: scale(1.3); z-index: 1; }
+.heatmap-cell[data-level="1"] { background: rgba(124,106,255,0.25); }
+.heatmap-cell[data-level="2"] { background: rgba(124,106,255,0.5); }
+.heatmap-cell[data-level="3"] { background: rgba(124,106,255,0.75); }
+.heatmap-cell[data-level="4"] { background: var(--accent); }
+.heatmap-section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+.heatmap-section h3 { font-family: 'Syne', sans-serif; font-size: 16px; margin-bottom: 4px; }
+.heatmap-section p { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.heatmap-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 8px; }
+
+/* ── SCROLL REVEAL ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.reveal { animation: fadeUp 0.5s ease both; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .path-row { grid-template-columns: 1fr; }
+  .tracker-header { grid-template-columns: 1fr 1fr; }
+  .daily-panel { grid-template-columns: 1fr; }
+  nav { padding: 0 1rem; }
+  .nav-stats { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AI/ML 2026</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('roadmap')">Roadmap</button>
+    <button class="nav-tab" onclick="showPage('syllabus')">Syllabus</button>
+    <button class="nav-tab" onclick="showPage('tracker')">Tracker</button>
+  </div>
+  <div class="nav-stats">
+    <div class="nav-stat">Tasks <span id="nav-done">0</span>/<span id="nav-total">0</span></div>
+    <div class="nav-stat">Overall <span id="nav-pct">0%</span></div>
+  </div>
+</nav>
+
+<!-- ═══════════════ PAGE: ROADMAP ═══════════════ -->
+<div class="page active" id="page-roadmap">
+  <div class="hero">
+    <div class="hero-badge">May → July 2026 · 3 Months</div>
+    <h1>Your <em>AI/ML</em><br>Placement Roadmap</h1>
+    <p>B.Tech CSE 3rd Year → 10–20+ LPA roles at top companies. Zero internship? No problem — follow this path.</p>
+    <div class="stat-row">
+      <div class="stat-pill"><strong>12 Weeks</strong> structured</div>
+      <div class="stat-pill"><strong>5 Projects</strong> portfolio</div>
+      <div class="stat-pill"><strong>150+</strong> LeetCode</div>
+      <div class="stat-pill">Target: <strong>Aug 2026</strong></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Path</div>
+    <div class="section-title">Month-by-Month Flow</div>
+
+    <div class="path-row">
+      <!-- MONTH 1 -->
+      <div class="flow-month-card m1">
+        <div class="flow-month-header">
+          <div class="flow-month-num">M1</div>
+          <div class="flow-month-meta">
+            <h3>Foundations</h3>
+            <p>May 2026 · Weeks 1–4</p>
+          </div>
+        </div>
+        <div class="flow-weeks">
+          <div class="flow-week" onclick="goSyllabus(0,0)">
+            <div class="flow-week-num">WK 1–2</div>
+            <div class="flow-week-content">
+              <h4>DSA Core + Python</h4>
+              <p>Arrays, Strings, Hashing, Two Pointers, Sliding Window. NumPy, Pandas.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-dsa">DSA</span>
+                <span class="flow-tag tag-ml">Python</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(0,1)">
+            <div class="flow-week-num">WK 3</div>
+            <div class="flow-week-content">
+              <h4>Trees, Recursion & Math</h4>
+              <p>BST, DFS, BFS, Backtracking. Linear Algebra, Stats, Probability.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-dsa">DSA</span>
+                <span class="flow-tag tag-ml">Math</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(0,2)">
+            <div class="flow-week-num">WK 4</div>
+            <div class="flow-week-content">
+              <h4>Graphs, DP + Sklearn</h4>
+              <p>Dijkstra, Union-Find, Topological Sort. 1D/2D DP, Knapsack. Scikit-learn API.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-dsa">DSA</span>
+                <span class="flow-tag tag-ml">ML</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONTH 2 -->
+      <div class="flow-month-card m2">
+        <div class="flow-month-header">
+          <div class="flow-month-num">M2</div>
+          <div class="flow-month-meta">
+            <h3>ML + Deep Learning</h3>
+            <p>June 2026 · Weeks 5–8</p>
+          </div>
+        </div>
+        <div class="flow-weeks">
+          <div class="flow-week" onclick="goSyllabus(1,0)">
+            <div class="flow-week-num">WK 5</div>
+            <div class="flow-week-content">
+              <h4>Classical ML Algorithms</h4>
+              <p>Linear/Logistic Regression, Decision Trees, XGBoost, SVM, Clustering.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-ml">ML Theory</span>
+                <span class="flow-tag tag-ml">Kaggle</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(1,1)">
+            <div class="flow-week-num">WK 6</div>
+            <div class="flow-week-content">
+              <h4>Deep Learning Core</h4>
+              <p>CNNs (ResNet), RNNs, LSTMs. PyTorch. Transfer Learning. Backprop.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-dl">Deep Learning</span>
+                <span class="flow-tag tag-proj">Project 1</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(1,2)">
+            <div class="flow-week-num">WK 7</div>
+            <div class="flow-week-content">
+              <h4>Transformers + Data Science</h4>
+              <p>Self-attention, BERT, GPT. EDA, Feature Engineering, SQL, A/B Testing.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-dl">Transformers</span>
+                <span class="flow-tag tag-ml">Data Science</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(1,3)">
+            <div class="flow-week-num">WK 8</div>
+            <div class="flow-week-content">
+              <h4>ML System Design + Kaggle</h4>
+              <p>Recommendation engines, fraud detection. Kaggle competition sprint (Top 30%).</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-ml">System Design</span>
+                <span class="flow-tag tag-proj">Kaggle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONTH 3 -->
+      <div class="flow-month-card m3">
+        <div class="flow-month-header">
+          <div class="flow-month-num">M3</div>
+          <div class="flow-month-meta">
+            <h3>GenAI + MLOps + Grind</h3>
+            <p>July 2026 · Weeks 9–12</p>
+          </div>
+        </div>
+        <div class="flow-weeks">
+          <div class="flow-week" onclick="goSyllabus(2,0)">
+            <div class="flow-week-num">WK 9</div>
+            <div class="flow-week-content">
+              <h4>GenAI & RAG Systems</h4>
+              <p>LLMs, LangChain, FAISS, Voice RAG (Whisper), Agents, Prompt Engineering.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-genai">GenAI</span>
+                <span class="flow-tag tag-proj">Project 2</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(2,1)">
+            <div class="flow-week-num">WK 10</div>
+            <div class="flow-week-content">
+              <h4>Fine-tuning + Multimodal</h4>
+              <p>LoRA, QLoRA, PEFT, RLHF/DPO, CLIP, Whisper, LLaVA. Advanced RAG.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-genai">Fine-tuning</span>
+                <span class="flow-tag tag-proj">Project 3</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(2,2)">
+            <div class="flow-week-num">WK 11</div>
+            <div class="flow-week-content">
+              <h4>MLOps + Deployment</h4>
+              <p>Docker, FastAPI, MLflow, GitHub Actions, AWS/GCP Cloud Run, Monitoring.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-mlops">MLOps</span>
+                <span class="flow-tag tag-proj">Project 4</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow-week" onclick="goSyllabus(2,3)">
+            <div class="flow-week-num">WK 12</div>
+            <div class="flow-week-content">
+              <h4>Interview Grind + Resume</h4>
+              <p>Mock interviews, company-tagged LeetCode, STAR stories, resume polish.</p>
+              <div class="flow-week-tags">
+                <span class="flow-tag tag-dsa">Mock Rounds</span>
+                <span class="flow-tag tag-proj">Final Resume</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MILESTONES TIMELINE -->
+    <div style="margin-top:48px;">
+      <div class="section-label">Milestones</div>
+      <div class="section-title" style="margin-bottom:24px">Weekly Checkpoints</div>
+      <div style="display:flex; gap:0; overflow-x:auto; padding-bottom:12px;" id="milestone-bar">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE: SYLLABUS ═══════════════ -->
+<div class="page" id="page-syllabus">
+  <div class="section">
+    <div class="section-label">Full Curriculum</div>
+    <div class="section-title">What to Study · Week by Week</div>
+
+    <div class="daily-schedule">
+      <h3>Daily Schedule (8–10 hrs/day)</h3>
+      <div class="schedule-row"><div class="schedule-time">7–9 AM</div><div class="schedule-bar"><div class="schedule-fill" style="width:100%;background:var(--m1)"></div></div><div style="font-size:13px;margin-left:12px;min-width:160px">Theory (videos/reading)</div></div>
+      <div class="schedule-row"><div class="schedule-time">9–12 PM</div><div class="schedule-bar"><div class="schedule-fill" style="width:100%;background:var(--accent4)"></div></div><div style="font-size:13px;margin-left:12px;min-width:160px">Coding Practice (DSA/ML)</div></div>
+      <div class="schedule-row"><div class="schedule-time">1–4 PM</div><div class="schedule-bar"><div class="schedule-fill" style="width:100%;background:var(--m3)"></div></div><div style="font-size:13px;margin-left:12px;min-width:160px">Projects / Kaggle</div></div>
+      <div class="schedule-row"><div class="schedule-time">4:30–5:30 PM</div><div class="schedule-bar"><div class="schedule-fill" style="width:60%;background:var(--m2)"></div></div><div style="font-size:13px;margin-left:12px;min-width:160px">Revision + Anki</div></div>
+      <div class="schedule-row"><div class="schedule-time">6–7 PM</div><div class="schedule-bar"><div class="schedule-fill" style="width:50%;background:var(--muted)"></div></div><div style="font-size:13px;margin-left:12px;min-width:160px">Mock / Company Research</div></div>
+    </div>
+
+    <div class="syllabus-nav" id="syl-nav">
+      <button class="syl-tab active" onclick="setSylMonth(0)">Month 1 — Foundations</button>
+      <button class="syl-tab" onclick="setSylMonth(1)">Month 2 — ML + DL</button>
+      <button class="syl-tab" onclick="setSylMonth(2)">Month 3 — GenAI + MLOps</button>
+    </div>
+
+    <div id="syllabus-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE: TRACKER ═══════════════ -->
+<div class="page" id="page-tracker">
+  <div class="section">
+    <div class="section-label">Your Progress</div>
+    <div class="section-title">Week-by-Week Tracker</div>
+
+    <div class="tracker-header">
+      <div class="tracker-stat">
+        <div class="val" id="t-total" style="color:var(--accent)">0</div>
+        <div class="lbl">Total Tasks Done</div>
+      </div>
+      <div class="tracker-stat">
+        <div class="val" id="t-weeks" style="color:var(--m3)">0</div>
+        <div class="lbl">Weeks Completed</div>
+      </div>
+      <div class="tracker-stat">
+        <div class="val" id="t-streak" style="color:var(--accent4)">0</div>
+        <div class="lbl">Day Streak</div>
+      </div>
+      <div class="tracker-stat">
+        <div class="val" id="t-pct" style="color:var(--m2)">0%</div>
+        <div class="lbl">Overall Progress</div>
+      </div>
+    </div>
+
+    <div class="overall-bar">
+      <h3>Overall Roadmap Progress</h3>
+      <div class="bar-track"><div class="bar-fill" id="overall-fill" style="width:0%"></div></div>
+      <div class="bar-labels"><span>Week 1 (May)</span><span>Week 4</span><span>Week 8</span><span>Week 12 (July)</span></div>
+    </div>
+
+    <div class="heatmap-section">
+      <h3>Activity Heatmap</h3>
+      <p>Click a day to log study activity. Each click increases intensity (0→4 levels).</p>
+      <div class="heatmap-grid" id="heatmap"></div>
+      <div class="heatmap-labels">
+        <span>May 1</span><span>May 15</span><span>Jun 1</span><span>Jun 15</span><span>Jul 1</span><span>Jul 15</span><span>Jul 31</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div class="section-title" style="margin-bottom:0">Weekly Checklists</div>
+        <button onclick="resetAll()" style="margin-left:auto;padding:6px 14px;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">Reset All</button>
+      </div>
+      <div class="weeks-grid" id="weeks-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const MONTHS = [
+  {
+    label: "Month 1 — Foundations",
+    color: "#7c6aff",
+    weeks: [
+      {
+        num: 1, title: "DSA: Arrays, Strings & Hashing",
+        phase: "M1 / WEEK 1",
+        badge: { text: "DSA Core", color: "#7c6aff" },
+        goal: "50 LeetCode problems solved",
+        topics: [
+          {
+            name: "Arrays & Strings", priority: "high",
+            items: ["Two Sum, Best Time to Buy/Sell Stock","Sliding Window (Longest Substring)","Prefix Sums, Kadane's algorithm","Product of Array Except Self"],
+            resources: ["NeetCode.io","Striver A2Z","LeetCode 75"]
+          },
+          {
+            name: "Hashing & Two Pointers", priority: "high",
+            items: ["HashMap frequency maps","Two Pointers (3Sum, Container with Water)","Anagram detection","Subarray sum equals K"],
+            resources: ["NeetCode YouTube","GeeksForGeeks"]
+          },
+          {
+            name: "Python + NumPy", priority: "high",
+            items: ["List comprehensions, generators, decorators","OOP: classes, __init__, dunder methods","np.dot, broadcasting, vectorized ops","Implement matrix multiply from scratch"],
+            resources: ["Real Python","Kaggle Micro-courses"]
+          }
+        ],
+        tasks: [
+          { text: "20 Easy LeetCode (Arrays/Strings)", tag: "dsa" },
+          { text: "Setup Python env + Jupyter", tag: "setup" },
+          { text: "Read Striver A2Z Sheet Wk1", tag: "dsa" },
+          { text: "NumPy basics (3 hrs)", tag: "python" },
+          { text: "10 Medium LeetCode (Hashing/2-ptr)", tag: "dsa" },
+          { text: "Pandas micro-course (Kaggle)", tag: "python" }
+        ]
+      },
+      {
+        num: 2, title: "DSA: Arrays continued + Pandas",
+        phase: "M1 / WEEK 2",
+        badge: { text: "DSA + Python", color: "#7c6aff" },
+        goal: "80 LeetCode total, Pandas proficient",
+        topics: [
+          {
+            name: "Sliding Window Advanced", priority: "high",
+            items: ["Minimum Window Substring","Permutation in String","Longest Repeating Character Replacement","Max Consecutive Ones III"],
+            resources: ["NeetCode Patterns","LeetCode Tag: Sliding Window"]
+          },
+          {
+            name: "Pandas + Matplotlib", priority: "high",
+            items: ["DataFrame groupby, merge, pivot","Handle missing values + outliers","Histograms, scatter, heatmap (confusion matrix)","Plot training curves"],
+            resources: ["Kaggle Pandas course","Real Python Pandas"]
+          }
+        ],
+        tasks: [
+          { text: "30 Medium LeetCode total milestone", tag: "dsa" },
+          { text: "Pandas: Titanic EDA exercise", tag: "python" },
+          { text: "Matplotlib: plot 5 chart types", tag: "python" },
+          { text: "Sorting algorithms from scratch (code)", tag: "dsa" },
+          { text: "Review week's problems (pattern notes)", tag: "revision" }
+        ]
+      },
+      {
+        num: 3, title: "DSA: Trees, Stacks + Math Foundations",
+        phase: "M1 / WEEK 3",
+        badge: { text: "Trees + Math", color: "#534ab7" },
+        goal: "Trees mastered, Math basics done",
+        topics: [
+          {
+            name: "Binary Trees & BST", priority: "high",
+            items: ["DFS (preorder/inorder/postorder)","BFS (level order)","Validate BST, Kth Smallest","LCA, Height, Diameter","Binary Tree Maximum Path Sum"],
+            resources: ["NeetCode Trees","GeeksForGeeks BST"]
+          },
+          {
+            name: "Stacks & Backtracking", priority: "med",
+            items: ["Monotonic Stack: Daily Temperatures","Valid Parentheses, Min Stack","Backtracking: Subsets, Permutations","N-Queens, Combination Sum"],
+            resources: ["NeetCode Stack","take U forward YT"]
+          },
+          {
+            name: "Math: Linear Algebra + Stats", priority: "high",
+            items: ["Vectors, Matrix multiply, Eigenvalues/SVD","Normal, Bernoulli, Binomial distributions","Bayes' Theorem, CLT, p-value","MLE vs MAP — critical for ML training"],
+            resources: ["3Blue1Brown YT","StatQuest YT","MML book (free PDF)"]
+          }
+        ],
+        tasks: [
+          { text: "Invert Binary Tree, Level Order, Validate BST", tag: "dsa" },
+          { text: "Implement PCA from scratch (NumPy)", tag: "math" },
+          { text: "Watch 3Blue1Brown LinAlg series", tag: "math" },
+          { text: "StatQuest: Probability basics playlist", tag: "math" },
+          { text: "Subsets, Permutations (Backtracking)", tag: "dsa" }
+        ]
+      },
+      {
+        num: 4, title: "DSA: Graphs, DP + Scikit-learn",
+        phase: "M1 / WEEK 4",
+        badge: { text: "Graphs + DP", color: "#534ab7" },
+        goal: "DP patterns clear, first Sklearn model",
+        topics: [
+          {
+            name: "Graph Algorithms", priority: "high",
+            items: ["BFS/DFS on graphs","Topological Sort (Kahn + DFS)","Dijkstra shortest path","Union-Find (DSU) — connected components","Number of Islands, Clone Graph, Course Schedule"],
+            resources: ["NeetCode Graphs","Striver Graph Series"]
+          },
+          {
+            name: "Dynamic Programming", priority: "high",
+            items: ["1D DP: Climb Stairs, House Robber, Coin Change","2D DP: LCS, Edit Distance, Knapsack","Interval DP: Burst Balloons","Define dp[i] → recurrence → fill table"],
+            resources: ["NeetCode DP","Striver DP Series"]
+          },
+          {
+            name: "Scikit-learn API", priority: "high",
+            items: ["Pipeline, train-test split, cross-validation","GridSearchCV hyperparameter tuning","fit / predict / transform interface","Preprocessing: StandardScaler, OneHotEncoder"],
+            resources: ["Sklearn docs","Codebasics YT"]
+          }
+        ],
+        tasks: [
+          { text: "Course Schedule I & II (topological sort)", tag: "dsa" },
+          { text: "Coin Change, LCS from scratch", tag: "dsa" },
+          { text: "Build first Sklearn pipeline (Iris)", tag: "ml" },
+          { text: "100 LeetCode milestone — celebrate!", tag: "milestone" },
+          { text: "Week 4 pattern review + Anki deck", tag: "revision" }
+        ]
+      }
+    ]
+  },
+  {
+    label: "Month 2 — ML + Deep Learning",
+    color: "#ff6a6a",
+    weeks: [
+      {
+        num: 5, title: "Classical ML Algorithms",
+        phase: "M2 / WEEK 5",
+        badge: { text: "ML Theory", color: "#ff6a6a" },
+        goal: "Explain any ML algo from scratch in interview",
+        topics: [
+          {
+            name: "Regression + Classification", priority: "high",
+            items: ["Linear Regression: normal equation + gradient descent","Ridge (L2) vs Lasso (L1) regularization","Logistic Regression: sigmoid, cross-entropy loss","Code from scratch in NumPy, verify with sklearn"],
+            resources: ["StatQuest YT","Hands-On ML book"]
+          },
+          {
+            name: "Trees & Ensembles", priority: "high",
+            items: ["Decision Trees: Gini impurity vs entropy","Random Forest: bagging, OOB error","XGBoost: gradient boosting mechanics (MOST ASKED)","LightGBM: when to prefer over XGBoost","SHAP values for feature importance"],
+            resources: ["StatQuest Trees","XGBoost paper","Codebasics YT"]
+          },
+          {
+            name: "SVM + Clustering", priority: "med",
+            items: ["SVM: margin maximization, kernel trick","K-Means: centroid update, elbow method","DBSCAN: density-based, handles noise","Hierarchical: dendrogram, linkage types"],
+            resources: ["StatQuest SVM","sklearn Clustering docs"]
+          }
+        ],
+        tasks: [
+          { text: "Implement Linear Regression from scratch", tag: "ml" },
+          { text: "Train XGBoost on House Prices (Kaggle)", tag: "ml" },
+          { text: "Explain bias-variance tradeoff (write it out)", tag: "ml" },
+          { text: "K-Means clustering: implement + visualize", tag: "ml" },
+          { text: "4 LeetCode Mediums (maintain streak)", tag: "dsa" }
+        ]
+      },
+      {
+        num: 6, title: "Deep Learning: CNNs, RNNs + PyTorch",
+        phase: "M2 / WEEK 6",
+        badge: { text: "Deep Learning", color: "#ffd96a" },
+        goal: "CIFAR-10 classifier built & deployed locally",
+        topics: [
+          {
+            name: "Neural Network Basics", priority: "high",
+            items: ["Forward pass, ReLU/Sigmoid/GELU activations","Backprop: chain rule, gradient flow","Vanishing gradients → BatchNorm + Residual connections","Adam optimizer: moment estimates (m1, m2)","Code 2-layer NN from scratch in NumPy (ASKED IN INTERVIEWS)"],
+            resources: ["Andrej Karpathy YT","fast.ai","PyTorch tutorials"]
+          },
+          {
+            name: "CNNs (ResNet)", priority: "high",
+            items: ["Convolution, padding, stride, pooling","ResNet skip connections: WHY they work","Transfer Learning: freeze base, fine-tune head","Image classifier: CIFAR-10 with ResNet18 pretrained"],
+            resources: ["fast.ai Lesson 1","PyTorch vision tutorial"]
+          },
+          {
+            name: "RNNs + LSTMs", priority: "med",
+            items: ["Sequential modeling, vanishing gradient in RNN","LSTM: cell state, forget/input/output gates","Sentiment classifier on IMDB with LSTM","When to use LSTM vs Transformer"],
+            resources: ["Andrej Karpathy: RNN blog","Colah's blog: LSTM"]
+          }
+        ],
+        tasks: [
+          { text: "Implement 2-layer NN in NumPy", tag: "dl" },
+          { text: "ResNet18 image classifier (PyTorch)", tag: "dl" },
+          { text: "LSTM sentiment on IMDB", tag: "dl" },
+          { text: "Start Project 1: ML Pipeline (churn)", tag: "project" },
+          { text: "3 LeetCode Mediums (Trees/Graphs review)", tag: "dsa" }
+        ]
+      },
+      {
+        num: 7, title: "Transformers + Data Science",
+        phase: "M2 / WEEK 7",
+        badge: { text: "Transformers + DS", color: "#ff6a6a" },
+        goal: "Implement attention from scratch, full EDA done",
+        topics: [
+          {
+            name: "Transformers (Self-Attention)", priority: "high",
+            items: ["Q, K, V matrices: scaled dot-product attention","Multi-head attention: why multiple heads","Positional encoding: no inherent order in attention","BERT vs GPT: encoder-only vs decoder-only","Implement attention from scratch in PyTorch"],
+            resources: ["Karpathy: Let's build GPT","Annotated Transformer","Attention Is All You Need paper"]
+          },
+          {
+            name: "Data Science: EDA + Feature Eng.", priority: "high",
+            items: ["Distribution analysis, outlier detection (IQR, z-score)","Correlation, multicollinearity (VIF)","One-hot vs Target encoding (when to use each)","StandardScaler vs RobustScaler","Feature selection: mutual information, permutation importance"],
+            resources: ["Kaggle House Prices","SHAP docs"]
+          },
+          {
+            name: "SQL + A/B Testing", priority: "high",
+            items: ["Window functions: ROW_NUMBER, LAG/LEAD, PARTITION BY","CTEs, subqueries, complex JOINs","A/B test setup: control vs treatment, randomization","t-test, chi-square, sample size calculation"],
+            resources: ["Mode SQL Tutorial","LeetCode SQL 50","Trustworthy Online Experiments (book)"]
+          }
+        ],
+        tasks: [
+          { text: "Implement scaled dot-product attention (PyTorch)", tag: "dl" },
+          { text: "Full EDA: Titanic or House Prices", tag: "ds" },
+          { text: "LeetCode SQL 50: complete 25 problems", tag: "sql" },
+          { text: "Simulate A/B test in Python (compute p-value)", tag: "ds" },
+          { text: "3 LeetCode Mediums (DP review)", tag: "dsa" }
+        ]
+      },
+      {
+        num: 8, title: "ML System Design + Kaggle Sprint",
+        phase: "M2 / WEEK 8",
+        badge: { text: "System Design", color: "#ff9632" },
+        goal: "Kaggle top 30%, one system design answered cold",
+        topics: [
+          {
+            name: "ML System Design Framework", priority: "high",
+            items: ["1) Problem framing (classification/ranking/generation)","2) Data pipeline (collection, labeling, preprocessing)","3) Feature engineering (online vs offline)","4) Model selection + training (baseline → complex)","5) Serving (real-time vs batch, latency SLA)","6) Monitoring (data drift, shadow deployment, retraining)"],
+            resources: ["Chip Huyen: Designing ML Systems","Eugene Yan blog","ML System Design Interview book"]
+          },
+          {
+            name: "Common Design Qs", priority: "high",
+            items: ["Recommendation system (Netflix/Spotify)","Fraud detection for payments","Search ranking system","Content moderation pipeline","Real-time feature store design"],
+            resources: ["Eugene Yan: eugeneyan.com","Chip Huyen chapters 1-5"]
+          }
+        ],
+        tasks: [
+          { text: "Join active Kaggle tabular competition", tag: "project" },
+          { text: "Submit baseline XGBoost model", tag: "project" },
+          { text: "Read top 3 kernels from similar competition", tag: "project" },
+          { text: "Practice: Design recommendation system (timed)", tag: "design" },
+          { text: "Complete Project 1: Churn predictor (MLflow)", tag: "project" }
+        ]
+      }
+    ]
+  },
+  {
+    label: "Month 3 — GenAI + MLOps + Interview",
+    color: "#6affd4",
+    weeks: [
+      {
+        num: 9, title: "GenAI: LLMs, RAG & Agents",
+        phase: "M3 / WEEK 9",
+        badge: { text: "GenAI", color: "#6affd4" },
+        goal: "Voice RAG chatbot working end-to-end",
+        topics: [
+          {
+            name: "LLM Fundamentals", priority: "high",
+            items: ["GPT: autoregressive generation, causal masking","Tokenization: BPE, WordPiece","Prompting: zero-shot, few-shot, chain-of-thought","Context window constraints for RAG chunk sizing","Build basic chatbot with HuggingFace Inference API"],
+            resources: ["Karpathy: Intro to LLMs (1hr YT)","HuggingFace course","DeepLearning.AI short courses"]
+          },
+          {
+            name: "RAG Systems", priority: "high",
+            items: ["Components: loader → chunking → embedding → retriever → LLM","Chunking: fixed-size, recursive, semantic","Vector stores: FAISS (local), Chroma, Pinecone","Retrieval: similarity search, MMR, hybrid search","Build PDF Q&A chatbot: LangChain + FAISS + GPT"],
+            resources: ["LangChain docs","LlamaIndex docs","DeepLearning.AI RAG course"]
+          },
+          {
+            name: "Voice RAG + Agents (Flagship Project)", priority: "high",
+            items: ["Whisper: speech-to-text (open-source, any language)","Pipeline: Audio → Whisper → RAG → LLM → TTS","gTTS or ElevenLabs for voice response","ReAct agents: Reasoning + Acting (tool use loop)","LangGraph for stateful multi-agent workflows"],
+            resources: ["Whisper GitHub","LangGraph docs","Tavily Search API"]
+          }
+        ],
+        tasks: [
+          { text: "PDF Q&A chatbot with LangChain + FAISS", tag: "project" },
+          { text: "Whisper: transcribe audio file in Python", tag: "genai" },
+          { text: "Voice RAG bot: end-to-end working demo", tag: "project" },
+          { text: "Build simple ReAct agent (web search tool)", tag: "genai" },
+          { text: "3 LeetCode Hard (interview prep mode)", tag: "dsa" }
+        ]
+      },
+      {
+        num: 10, title: "Fine-tuning, Multimodal + Advanced RAG",
+        phase: "M3 / WEEK 10",
+        badge: { text: "Fine-tuning", color: "#6affd4" },
+        goal: "Fine-tuned Mistral-7B running on Colab",
+        topics: [
+          {
+            name: "PEFT + Fine-tuning", priority: "high",
+            items: ["When to fine-tune vs RAG (style vs knowledge)","LoRA: low-rank decomposition — WHY it works","QLoRA: 4-bit quantization + LoRA (consumer GPU)","RLHF: reward model, PPO — conceptual understanding","DPO: simpler RLHF alternative","Fine-tune Mistral-7B or LLaMA-3-8B on Colab (free T4)"],
+            resources: ["HuggingFace PEFT docs","Sebastian Raschka newsletter","LoRA paper, QLoRA paper"]
+          },
+          {
+            name: "Multimodal AI", priority: "med",
+            items: ["CLIP: contrastive learning, joint image-text embedding","LLaVA, Gemini, GPT-4V — vision-language models","Whisper architecture: encoder-decoder Transformer","Image captioner: CLIP + GPT-2 or LLaVA API"],
+            resources: ["CLIP paper","Whisper paper","HuggingFace CLIP tutorial"]
+          },
+          {
+            name: "Advanced RAG + Evaluation", priority: "high",
+            items: ["HyDE: Hypothetical Document Embeddings","Multi-query retrieval for better recall","Reranking: Cohere Rerank, cross-encoder","RAGAS eval: faithfulness, answer relevancy, context recall","Regional language translator project (Haryanvi/Hindi)"],
+            resources: ["RAGAS docs","Cohere Rerank API","IndicTrans2 model"]
+          }
+        ],
+        tasks: [
+          { text: "Fine-tune model on custom dataset (HF + PEFT)", tag: "project" },
+          { text: "Upgrade RAG: add HyDE + Reranking", tag: "genai" },
+          { text: "RAGAS eval on your RAG chatbot", tag: "genai" },
+          { text: "Start regional language translator project", tag: "project" },
+          { text: "3 company-tagged LeetCode (Amazon/Flipkart)", tag: "dsa" }
+        ]
+      },
+      {
+        num: 11, title: "MLOps: Docker, FastAPI, Cloud Deployment",
+        phase: "M3 / WEEK 11",
+        badge: { text: "MLOps", color: "#ff9632" },
+        goal: "ML model live on Cloud Run with CI/CD",
+        topics: [
+          {
+            name: "Containerization", priority: "high",
+            items: ["Docker: Dockerfile, images, containers, volumes","Docker Compose: multi-container apps","Dockerize your ML model end-to-end","Test with docker run, expose port 8000"],
+            resources: ["Made With ML (madewithml.com)","Docker docs","Full Stack Deep Learning"]
+          },
+          {
+            name: "FastAPI + Serving", priority: "high",
+            items: ["Async Python, Pydantic models, endpoint design","Synchronous vs async batch vs streaming serving","FastAPI endpoint: text input → inference → prediction","API documentation with Swagger UI (built-in)"],
+            resources: ["FastAPI docs","Made With ML serving module"]
+          },
+          {
+            name: "MLflow + CI/CD + Cloud", priority: "high",
+            items: ["MLflow: log params, metrics, artifacts, register models","W&B: DL training (more visual, industry-standard)","GitHub Actions: auto-test on PR, auto-deploy on merge","GCP Cloud Run: deploy FastAPI container (easy for freshers)","Evidently AI: data drift + monitoring"],
+            resources: ["MLflow docs","GCP Cloud Run quickstart","GitHub Actions docs"]
+          }
+        ],
+        tasks: [
+          { text: "Dockerize churn predictor model", tag: "mlops" },
+          { text: "FastAPI endpoint for ML model", tag: "mlops" },
+          { text: "Deploy to GCP Cloud Run (live URL)", tag: "project" },
+          { text: "Add MLflow tracking to training pipeline", tag: "mlops" },
+          { text: "GitHub Actions: auto-test on push", tag: "mlops" }
+        ]
+      },
+      {
+        num: 12, title: "Interview Grind + Resume Polish",
+        phase: "M3 / WEEK 12",
+        badge: { text: "Interview Prep", color: "#7c6aff" },
+        goal: "5 mock interviews done, resume finalized",
+        topics: [
+          {
+            name: "Coding Interview Strategy", priority: "high",
+            items: ["Company-tagged LeetCode: Amazon, Flipkart, Microsoft","Timed practice: 25 min per problem (hard stop)","Pattern → Brute Force → Optimize out loud","Pramp.com for free peer mock interviews","interviewing.io for realistic simulation"],
+            resources: ["Pramp.com","interviewing.io","LeetCode company tag filter"]
+          },
+          {
+            name: "ML Interview Q&A", priority: "high",
+            items: ["Explain XGBoost vs Random Forest (must be fluid)","Bias-variance tradeoff with example","Why scale attention scores by sqrt(d_k)?","Self-attention complexity O(n²) — implications","LoRA: why does low-rank update work?"],
+            resources: ["ML Interview QA repos on GitHub","Deep Learning Interview Prep"]
+          },
+          {
+            name: "Resume + Behavioral", priority: "high",
+            items: ["1 page: Name + GitHub + Projects + Skills + Education","Project bullet: Built [what] using [tech] achieving [metric]","STAR stories: 5-7 scenarios prepared","ATS keywords: LLM, RAG, PyTorch, Docker, FastAPI","LinkedIn: open to work, projects pinned"],
+            resources: ["ATS resume checker","Exponent behavioral prep"]
+          }
+        ],
+        tasks: [
+          { text: "5 mock interviews completed (Pramp/peers)", tag: "interview" },
+          { text: "Resume reviewed + ATS-checked", tag: "interview" },
+          { text: "All 5 projects on GitHub with READMEs", tag: "project" },
+          { text: "1 project with live demo link", tag: "project" },
+          { text: "Target company list: 15-20 companies researched", tag: "interview" },
+          { text: "150+ LeetCode milestone", tag: "dsa" }
+        ]
+      }
+    ]
+  }
+];
+
+const MILESTONES = [
+  { wk:1, text:"Python env ready", color:"#7c6aff" },
+  { wk:2, text:"50 LeetCode done", color:"#7c6aff" },
+  { wk:3, text:"Math foundations clear", color:"#7c6aff" },
+  { wk:4, text:"100 LC + 1st Sklearn model", color:"#534ab7" },
+  { wk:5, text:"XGBoost on Kaggle", color:"#ff6a6a" },
+  { wk:6, text:"CIFAR-10 classifier built", color:"#ff6a6a" },
+  { wk:7, text:"Attention implemented", color:"#ff6a6a" },
+  { wk:8, text:"Kaggle top 30% + Project 1", color:"#ff9632" },
+  { wk:9, text:"Voice RAG live demo", color:"#6affd4" },
+  { wk:10, text:"Fine-tuned LLM on Colab", color:"#6affd4" },
+  { wk:11, text:"Model deployed on Cloud", color:"#ff9632" },
+  { wk:12, text:"Resume + 5 Projects done!", color:"#c864ff" }
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let activeSylMonth = 0;
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('aiml_state') || '{}'); } catch { return {}; }
+}
+function saveState(s) {
+  localStorage.setItem('aiml_state', JSON.stringify(s));
+}
+let STATE = loadState();
+if (!STATE.tasks) STATE.tasks = {};
+if (!STATE.heatmap) STATE.heatmap = {};
+if (!STATE.streak) STATE.streak = 0;
+if (!STATE.lastDay) STATE.lastDay = '';
+
+// ═══════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'tracker') renderTracker();
+}
+
+function goSyllabus(month, week) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-syllabus').classList.add('active');
+  document.querySelectorAll('.nav-tab')[1].classList.add('active');
+  setSylMonth(month);
+  setTimeout(() => {
+    const el = document.getElementById('syl-week-' + MONTHS[month].weeks[week].num);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ═══════════════════════════════════════════════
+// MILESTONES
+// ═══════════════════════════════════════════════
+function renderMilestones() {
+  const bar = document.getElementById('milestone-bar');
+  if (!bar) return;
+  bar.innerHTML = MILESTONES.map((m, i) => `
+    <div style="display:flex;flex-direction:column;align-items:center;min-width:120px;position:relative;">
+      ${i < MILESTONES.length - 1 ? `<div style="position:absolute;top:16px;left:60px;width:60px;height:2px;background:rgba(255,255,255,0.08);"></div>` : ''}
+      <div style="width:32px;height:32px;border-radius:50%;background:${m.color}22;border:2px solid ${m.color};display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;color:${m.color};margin-bottom:8px;z-index:1;">${m.wk}</div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;line-height:1.4;max-width:110px;">${m.text}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// SYLLABUS
+// ═══════════════════════════════════════════════
+function setSylMonth(idx) {
+  activeSylMonth = idx;
+  document.querySelectorAll('.syl-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  renderSyllabus();
+}
+
+function renderSyllabus() {
+  const m = MONTHS[activeSylMonth];
+  const el = document.getElementById('syllabus-content');
+  el.innerHTML = m.weeks.map(week => `
+    <div class="syl-week reveal" id="syl-week-${week.num}">
+      <div class="syl-week-header">
+        <div class="syl-week-badge" style="background:${week.badge.color}22;color:${week.badge.color};">${week.badge.text}</div>
+        <div>
+          <h3>${week.phase}: ${week.title}</h3>
+          <p>Milestone: ${week.goal}</p>
+        </div>
+      </div>
+      <div class="syl-topics">
+        ${week.topics.map(t => `
+          <div class="syl-topic">
+            <div class="syl-topic-header">
+              <h4>${t.name}</h4>
+              <span class="priority-badge p-${t.priority}">${t.priority.toUpperCase()}</span>
+            </div>
+            <ul class="syl-items">
+              ${t.items.map(i => `<li><span style="flex:1">${i}</span></li>`).join('')}
+            </ul>
+            <div class="syl-resources">
+              ${t.resources.map(r => `<span class="res-tag">${r}</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// TRACKER
+// ═══════════════════════════════════════════════
+function getAllTasks() {
+  let all = [];
+  MONTHS.forEach(m => m.weeks.forEach(w => w.tasks.forEach(t => all.push({ wk: w.num, ...t }))));
+  return all;
+}
+
+function getTaskKey(wkNum, taskText) {
+  return `w${wkNum}_${taskText.replace(/\s+/g,'_')}`;
+}
+
+function toggleTask(wkNum, taskText) {
+  const key = getTaskKey(wkNum, taskText);
+  STATE.tasks[key] = !STATE.tasks[key];
+  saveState(STATE);
+  renderTracker();
+  updateNav();
+}
+
+function resetAll() {
+  if (confirm('Reset all progress?')) {
+    STATE.tasks = {};
+    STATE.heatmap = {};
+    saveState(STATE);
+    renderTracker();
+    updateNav();
+  }
+}
+
+const tagColors = { dsa:"#7c6aff", python:"#1D9E75", math:"#ffd96a", ml:"#ff6a6a", dl:"#ff9632", ds:"#6affd4", sql:"#c864ff", genai:"#6affd4", mlops:"#ff9632", project:"#c864ff", milestone:"#ffd96a", revision:"#888", design:"#ff6a6a", interview:"#7c6aff", setup:"#888", genai:"#6affd4" };
+
+function renderWeeksGrid() {
+  const grid = document.getElementById('weeks-grid');
+  grid.innerHTML = MONTHS.flatMap(m => m.weeks).map((week, i) => {
+    const done = week.tasks.filter(t => STATE.tasks[getTaskKey(week.num, t.text)]).length;
+    const total = week.tasks.length;
+    const pct = total ? Math.round((done/total)*100) : 0;
+    const isComplete = pct === 100;
+    const isActive = !isComplete && i === MONTHS.flatMap(m=>m.weeks).findIndex(w => {
+      const d = w.tasks.filter(t => STATE.tasks[getTaskKey(w.num, t.text)]).length;
+      return d < w.tasks.length;
+    });
+    const m = MONTHS[Math.floor(i/4)];
+    return `
+      <div class="week-card ${isComplete ? 'done' : isActive ? 'active-week' : ''}">
+        <div class="wc-header">
+          <div class="wc-num">W${week.num}</div>
+          <div>
+            <div class="wc-title">${week.title}</div>
+            <div class="wc-phase">${week.phase}</div>
+          </div>
+          ${isComplete ? '<div style="font-size:18px">✓</div>' : ''}
+        </div>
+        <div class="wc-progress">
+          <div class="wc-bar-track">
+            <div class="wc-bar-fill" style="width:${pct}%;background:${isComplete ? 'var(--m3)' : isActive ? 'var(--accent)' : m.color}"></div>
+          </div>
+          <div class="wc-pct">${done}/${total} tasks · ${pct}%</div>
+        </div>
+        <ul class="wc-tasks">
+          ${week.tasks.map(t => {
+            const key = getTaskKey(week.num, t.text);
+            const checked = !!STATE.tasks[key];
+            const tc = tagColors[t.tag] || '#888';
+            return `
+              <li class="wc-task ${checked ? 'checked' : ''}" onclick="toggleTask(${week.num}, '${t.text.replace(/'/g,"\\'")}')">
+                <div class="wc-check">${checked ? '✓' : ''}</div>
+                <span class="wc-task-label">${t.text}</span>
+                <span class="wc-task-tag" style="background:${tc}22;color:${tc}">${t.tag}</span>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderHeatmap() {
+  const hm = document.getElementById('heatmap');
+  hm.innerHTML = '';
+  const start = new Date('2026-05-01');
+  const end = new Date('2026-07-31');
+  const days = Math.round((end - start) / 86400000) + 1;
+  for (let i = 0; i < 91; i++) {
+    const d = new Date(start); d.setDate(d.getDate() + i);
+    const key = d.toISOString().split('T')[0];
+    const lvl = STATE.heatmap[key] || 0;
+    const cell = document.createElement('div');
+    cell.className = 'heatmap-cell';
+    cell.dataset.level = lvl;
+    cell.title = key + (lvl ? ` · Level ${lvl}` : ' · No activity');
+    cell.onclick = () => {
+      const cur = STATE.heatmap[key] || 0;
+      STATE.heatmap[key] = (cur + 1) % 5;
+      saveState(STATE);
+      cell.dataset.level = STATE.heatmap[key];
+    };
+    hm.appendChild(cell);
+  }
+}
+
+function renderTracker() {
+  const allWeeks = MONTHS.flatMap(m => m.weeks);
+  const allTasks = allWeeks.flatMap(w => w.tasks.map(t => getTaskKey(w.num, t.text)));
+  const doneTasks = allTasks.filter(k => STATE.tasks[k]).length;
+  const totalTasks = allTasks.length;
+  const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+  const doneWeeks = allWeeks.filter(w => w.tasks.every(t => STATE.tasks[getTaskKey(w.num, t.text)])).length;
+
+  document.getElementById('t-total').textContent = doneTasks;
+  document.getElementById('t-weeks').textContent = doneWeeks;
+  document.getElementById('t-streak').textContent = STATE.streak || 0;
+  document.getElementById('t-pct').textContent = pct + '%';
+  document.getElementById('overall-fill').style.width = pct + '%';
+
+  renderWeeksGrid();
+  renderHeatmap();
+}
+
+function updateNav() {
+  const allWeeks = MONTHS.flatMap(m => m.weeks);
+  const allTasks = allWeeks.flatMap(w => w.tasks.map(t => getTaskKey(w.num, t.text)));
+  const done = allTasks.filter(k => STATE.tasks[k]).length;
+  const total = allTasks.length;
+  document.getElementById('nav-done').textContent = done;
+  document.getElementById('nav-total').textContent = total;
+  document.getElementById('nav-pct').textContent = Math.round((done/total)*100) + '%';
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+renderMilestones();
+renderSyllabus();
+updateNav();
+</script>
+</body>
+</html>
